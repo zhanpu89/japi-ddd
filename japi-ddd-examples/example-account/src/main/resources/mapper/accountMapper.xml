@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.v5it.japi.ddd.example.account.dao.AccountMapper">
+    <!--筛选条件-->
+    <sql id="searchParam">
+        <where>
+            <if test="id != '' and id != null">
+                AND id = #{id}
+            </if>
+            <if test="user_id != '' and user_id != null">
+                <bind name="likeValue" value="'%'+user_id+'%'"/>
+                AND user_id LIKE #{likeValue}
+            </if>
+        </where>
+    </sql>
+    <!--分页查询-->
+    <select id="query" parameterType="java.util.HashMap" resultType="top.v5it.japi.ddd.example.account.entity.Account">
+        SELECT * FROM `account`
+        <include refid="searchParam"/>
+    </select>
+</mapper>

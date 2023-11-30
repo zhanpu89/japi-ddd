@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vobjs>
+    <vo class="top.v5it.japi.ddd.example.account.entity.Account" tableName="account">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="user_id" column="user_id"/>
+        <property name="money" column="money"/>
+        <property name="create_time" column="create_time"/>
+        <property name="update_time" column="update_time"/>
+    </vo>
+</vobjs>

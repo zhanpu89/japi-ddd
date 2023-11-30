@@ -1,0 +1,37 @@
+server:
+  port: 9092
+  error:
+    include-message: always
+  servlet:
+    context-path: /order
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: 'example-order'
+  cloud:
+    nacos:
+      config:
+        server-addr: '127.0.0.1:8848'
+        group: 'top.v5it'
+        namespace: 'aab53f9d-380b-49d4-bc09-7fbc59f5ca50'
+      discovery:
+        server-addr: '127.0.0.1:8848'
+        group: 'top.v5it'
+        namespace: 'aab53f9d-380b-49d4-bc09-7fbc59f5ca50'
+        enabled: true
+  config:
+    import:
+      - 'nacos:order.yml?refresh=true'
+      - 'nacos:mybatis.yml?refresh=true'
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+logging:
+  level:
+    com.alibaba.cloud.nacos.configdata: debug

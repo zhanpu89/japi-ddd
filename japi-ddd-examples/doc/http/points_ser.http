@@ -1,0 +1,9 @@
+### 新增获取积分记录
+POST http://localhost:9093/orm/points-record/add
+Content-Type: application/json
+
+{
+  "member_id": 1,
+  "record_type": "购买产品",
+  "points": 3
+}

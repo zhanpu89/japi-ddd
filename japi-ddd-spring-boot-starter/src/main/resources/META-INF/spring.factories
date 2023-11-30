@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+top.v5it.japi.ddd.spring.boot.autoconfigure.JapiDddAutoConfigure\

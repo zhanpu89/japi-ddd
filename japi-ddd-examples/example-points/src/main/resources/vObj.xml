@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vobjs>
+    <vo class="top.v5it.japi.ddd.example.points.entity.PointsRecord" tableName="points_record">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="member_id" column="member_id"/>
+        <property name="points" column="points"/>
+        <property name="record_type" column="record_type"/>
+        <property name="record_date" column="record_date"/>
+    </vo>
+</vobjs>

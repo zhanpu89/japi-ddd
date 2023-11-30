@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vobjs>
+    <vo class="top.v5it.japi.ddd.example.product.entity.Product" tableName="product">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="name" column="name"/>
+        <property name="description" column="description"/>
+        <property name="price" column="price"/>
+        <property name="stock" column="stock"/>
+    </vo>
+    <vo class="top.v5it.japi.ddd.example.product.entity.ProductReview" tableName="product_review">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="product_id" column="product_id"/>
+        <property name="member_id" column="member_id"/>
+        <property name="rating" column="rating"/>
+        <property name="comment" column="comment"/>
+        <property name="review_date" column="review_date"/>
+    </vo>
+</vobjs>

@@ -1,0 +1,26 @@
+server:
+  port: 9090
+  error:
+    include-message: always
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: 'example-gateway'
+  cloud:
+    nacos:
+      config:
+        server-addr: '127.0.0.1:8848'
+        group: 'top.v5it'
+        namespace: 'aab53f9d-380b-49d4-bc09-7fbc59f5ca50'
+      discovery:
+        server-addr: '127.0.0.1:8848'
+        group: 'top.v5it'
+        namespace: 'aab53f9d-380b-49d4-bc09-7fbc59f5ca50'
+        enabled: true
+  config:
+    import:
+      - 'nacos:gateway.yml?refresh=true'
+logging:
+  level:
+    com.alibaba.cloud.nacos.configdata: debug

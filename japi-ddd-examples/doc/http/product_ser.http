@@ -1,0 +1,21 @@
+### 新增产品
+POST http://localhost:9094/orm/product/add
+Content-Type: application/json
+
+{
+  "name": "衣",
+  "description": "衣",
+  "price": 225,
+  "stock": 60
+}
+
+### 新增产品评价
+POST http://localhost:9094/orm/product/add_product_review
+Content-Type: application/json
+
+{
+  "product_id": 1725080292441722880,
+  "member_id": 1,
+  "rating": 3,
+  "comment": "好，比较流畅"
+}

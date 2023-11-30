@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vobjs>
+    <vo class="top.v5it.japi.ddd.example.order.entity.Order" tableName="order">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="member_id" column="member_id"/>
+        <property name="order_date" column="order_date"/>
+        <property name="total_amount" column="total_amount"/>
+        <join name="order_details" joinKey="order_id" joinType="oneToMany"
+              class="top.v5it.japi.ddd.example.order.entity.OrderDetail" isAggregation="true"/>
+    </vo>
+    <vo class="top.v5it.japi.ddd.example.order.entity.OrderDetail" tableName="order_detail">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="order_id" column="order_id"/>
+        <property name="product_id" column="product_id"/>
+        <property name="quantity" column="quantity"/>
+    </vo>
+</vobjs>

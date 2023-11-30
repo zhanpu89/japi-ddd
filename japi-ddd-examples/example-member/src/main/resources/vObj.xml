@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vobjs>
+    <vo class="top.v5it.japi.ddd.example.member.entity.Member" tableName="member">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="username" column="username"/>
+        <property name="password" column="password"/>
+        <property name="email" column="email"/>
+        <property name="phone" column="phone"/>
+        <property name="registration_date" column="registration_date"/>
+        <property name="total_points" column="total_points"/>
+    </vo>
+    <vo class="top.v5it.japi.ddd.example.member.entity.MemberLevel" tableName="member_level">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="level_name" column="level_name"/>
+        <property name="level_description" column="level_description"/>
+        <property name="min_points" column="min_points"/>
+    </vo>
+</vobjs>

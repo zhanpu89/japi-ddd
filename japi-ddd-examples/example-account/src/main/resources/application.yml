@@ -1,0 +1,74 @@
+server:
+  port: 9099
+  error:
+#    include-binding-errors: always
+    include-message: always
+
+mybatis:
+  check-config-location: false
+  config-location: classpath:mybatis-config.xml
+  mapper-locations: classpath*:mapper/*.xml
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+  # 数据库表与实体对象影射关联配置文件
+  japi:
+    ddd:
+      file:
+        file-tmp-path: /tmp/file/
+      v-obj-filepath: classpath:vObj.xml
+      validator:
+        enabled: true
+        fail-fast: true
+
+  # datasource config
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.173.207.137:3306/integrated_account?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true&allowPublicKeyRetrieval=true
+    username: root
+    password: hgrica#1024
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      # 最小空闲连接
+      minimum-idle: 5
+      # 链接池最大链接数，默认是10
+      maximum-pool-size: 10
+      # 此属性控制从池返回的链接的默认自动提交行为,默认值：true
+      auto-commit: true
+      # 空闲链接存活最大时间，默认600000（10分钟）
+      idle-timeout: 180000
+      # 数据源链接池的名称
+      pool-name: AccountHikariCP
+      # 此属性控制池中链接的最长生命周期，值0表示无限生命周期，默认1800000即30分钟
+      max-lifetime: 900000
+      # 数据库链接超时时间,默认30秒，即30000
+      connection-timeout: 30000
+      # 检查语句
+      connection-test-query: select 1
+
+  # redis配置
+  redis:
+    host: 10.173.235.195
+    port: 6379
+    password: hgits@#1024
+    database: 3
+    timeout: 10s
+    lettuce:
+      pool:
+        # 连接池中的最小空闲连接
+        min-idle: 0
+        # 连接池中的最大空闲连接
+        max-idle: 8
+        # 连接池的最大数据库连接数
+        max-active: 8
+        # 连接池最大阻塞等待时间（使用负值表示没有限制）
+        max-wait: -1ms
+
+  jackson:
+    serialization:
+      INDENT_OUTPUT: true
+    date-format: yyyy-MM-dd'T'HH:mm:ss
+    default-property-inclusion: non_null
+    time-zone: GMT+8
