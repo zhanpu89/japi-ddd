@@ -99,5 +99,13 @@ public interface GenericDao {
      * @param sql
      * @return
      */
-    List<Map<String, Object>> execute(String sql);
+    List<Map<String, Object>> execute(String sqlText, Map<String, Object> val);
+
+    /**
+     * @param sqlText
+     * @param val
+     * @return
+     * @throws DataAccessException
+     */
+    Cursor<Map<String, Object>> executeCursor(String sqlText, Map<String, Object> val) throws DataAccessException;
 }

@@ -17,6 +17,7 @@ import java.io.Serializable;
 @Accessors(chain = true)
 public class Condition implements Serializable {
 
+    private static final long serialVersionUID = -24903429850827761L;
     private String column;
     private String keyword;
     private Object first;

@@ -132,8 +132,15 @@
         <include refid="isHaving"/>
         <include refid="isOrder"/>
     </select>
+    <sql id="sqlText">
+        ${sqlText}
+    </sql>
     <!--执行sql-->
     <select id="execute" resultType="java.util.Map">
-        ${content}
+        <include refid="sqlText"/>
+    </select>
+    <!--执行sql，返回cursor-->
+    <select id="executeCursor" resultType="java.util.Map">
+        <include refid="sqlText"/>
     </select>
 </mapper>

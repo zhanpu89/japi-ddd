@@ -2,6 +2,7 @@ package top.v5it.japi.ddd.example.order.entity;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 import top.v5it.japi.ddd.core.entity.Entity;
 import top.v5it.japi.ddd.example.domain.proxy.ProductVO;
 
@@ -11,6 +12,7 @@ import top.v5it.japi.ddd.example.domain.proxy.ProductVO;
  */
 @Setter
 @Getter
+@Accessors(chain = true)
 public class OrderDetail extends Entity<Long> {
     private static final long serialVersionUID = 661477705641915766L;
     private Long id;

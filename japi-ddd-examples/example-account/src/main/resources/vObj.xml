@@ -7,4 +7,22 @@
         <property name="create_time" column="create_time"/>
         <property name="update_time" column="update_time"/>
     </vo>
+    <vo class="top.v5it.japi.ddd.example.account.entity.ObuBlackList" tableName="obublacklist">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="issuer_id" column="issuer_id"/>
+        <property name="creation_time" column="creation_time"/>
+        <property name="type" column="type"/>
+        <property name="obu_id" column="obu_id"/>
+        <property name="status" column="status"/>
+        <property name="version" column="version"/>
+    </vo>
+    <vo class="top.v5it.japi.ddd.example.account.entity.ObuBlackList1" tableName="obublacklist1">
+        <property name="id" column="id" isPrimaryKey="true"/>
+        <property name="issuer_id" column="issuer_id"/>
+        <property name="creation_time" column="creation_time"/>
+        <property name="type" column="type"/>
+        <property name="obu_id" column="obu_id"/>
+        <property name="status" column="status"/>
+        <property name="version" column="version"/>
+    </vo>
 </vobjs>

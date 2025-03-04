@@ -27,7 +27,7 @@ public abstract class Entity<T extends Serializable> implements Serializable, Cl
     /**
      * @param id
      */
-    public abstract void setId(T id);
+    public abstract Entity<T> setId(T id);
 
     /**
      * override the method that it is true when both of objects:

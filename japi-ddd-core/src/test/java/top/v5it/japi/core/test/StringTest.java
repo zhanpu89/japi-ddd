@@ -1,5 +1,6 @@
 package top.v5it.japi.core.test;
 
+import cn.hutool.core.lang.func.LambdaUtil;
 import cn.hutool.core.text.StrSplitter;
 import cn.hutool.core.text.finder.CharFinder;
 import cn.hutool.core.text.split.SplitIter;
@@ -11,6 +12,7 @@ import top.v5it.japi.ddd.core.entity.ErrorResult;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Spliterators;
+import java.util.function.Predicate;
 
 /**
  * @author zhanpu
@@ -40,5 +42,14 @@ public class StringTest {
         for (String s1 : split) {
             System.out.println(s1);
         }
+    }
+
+    @Test
+    public void test() {
+        final String fieldName = LambdaUtil.getFieldName(TestEntity::getName);
+        System.out.println(fieldName);
+
+        Predicate<String> predicate = t -> "a".equals(t);
+        System.out.println(predicate.negate().test("b"));
     }
 }

@@ -1,10 +1,14 @@
 package top.v5it.japi.ddd.core.dao.impl.wrapper;
 
 import cn.hutool.core.lang.Assert;
+import cn.hutool.core.lang.func.Func1;
 import top.v5it.japi.ddd.core.dao.impl.Condition;
 import top.v5it.japi.ddd.core.dao.impl.SqlKeyword;
+import top.v5it.japi.ddd.core.dao.impl.Wrapper;
 import top.v5it.japi.ddd.core.exception.QueryException;
+import top.v5it.japi.ddd.core.util.BeanUtils;
 
+import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiFunction;
@@ -13,7 +17,8 @@ import java.util.function.Supplier;
 /**
  * 查询条件包装
  *
- * @author zhanpu
+ * @param <T> 实体类型
+ * @param <W> 子类类型，用于方法链式调用
  * @date 2023/4/3
  */
 public class QueryConditionWrapper<T, W extends QueryConditionWrapper<T, W>> extends OrderWrapper<T, W> {
@@ -23,142 +28,378 @@ public class QueryConditionWrapper<T, W extends QueryConditionWrapper<T, W>> ext
     }
 
     /**
-     * "="等于条件
+     * 添加等于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W eq(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.EQ, value);
     }
 
     /**
-     * "<>"不等于条件
+     * 添加等于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W eq(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.EQ, value);
+    }
+
+    /**
+     * 添加等于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W eq(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.EQ);
+    }
+
+    /**
+     * 添加不等于条件
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W ne(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.NE, value);
     }
 
     /**
-     * ">"大于条件
+     * 添加不等于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W ne(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.NE, value);
+    }
+
+    /**
+     * 添加不等于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W ne(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.NE);
+    }
+
+    /**
+     * 添加大于条件
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W gt(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.GT, value);
     }
 
     /**
-     * "<"小于条件
+     * 添加大于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W gt(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.GT, value);
+    }
+
+    /**
+     * 添加大于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W gt(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.GT);
+    }
+
+    /**
+     * 添加小于条件
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W lt(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.LT, value);
     }
 
     /**
-     * ">="大于等于条件
+     * 添加小于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W lt(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.LT, value);
+    }
+
+    /**
+     * 添加小于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W lt(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.LT);
+    }
+
+    /**
+     * 添加大于等于条件
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W ge(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.GE, value);
     }
 
     /**
-     * "<="小于等于条件
+     * 添加大于等于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W ge(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.GE, value);
+    }
+
+    /**
+     * 添加大于等于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W ge(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.GE);
+    }
+
+    /**
+     * 添加小于等于条件
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W le(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.LE, value);
     }
 
     /**
-     * "LIKE"模糊匹配
+     * 添加小于等于条件
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W le(Func1<T, ?> columnFunc, Object value) {
+        return this.appendSegment(columnFunc, SqlKeyword.LE, value);
+    }
+
+    /**
+     * 添加小于等于条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W le(Func1<T, ?> columnFunc) {
+        return this.appendSegment(columnFunc, SqlKeyword.LE);
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE '%value%'形式
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W like(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.LIKE, "%" + value + "%");
     }
 
     /**
-     * "NOT LIKE"模糊匹配
+     * 添加模糊匹配条件，使用LIKE '%value%'形式
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W like(Func1<T, ?> columnFunc, Object value) {
+        return this.like(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE '%value%'形式
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W like(Func1<T, ?> columnFunc) {
+        final Wrapper.Entry entry = resolve(columnFunc);
+        return this.like(entry.getName(), entry.getValue());
+    }
+
+    /**
+     * 添加模糊匹配条件，使用NOT LIKE '%value%'形式
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W notLike(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.NOT_LIKE, "%" + value + "%");
     }
 
     /**
-     * "LIKE"模糊匹配，左模式
+     * 添加模糊匹配条件，使用NOT LIKE '%value%'形式
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W notLike(Func1<T, ?> columnFunc, Object value) {
+        return this.notLike(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加模糊匹配条件，使用NOT LIKE '%value%'形式
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W notLike(Func1<T, ?> columnFunc) {
+        final Wrapper.Entry entry = resolve(columnFunc);
+        return this.notLike(entry.getName(), entry.getValue());
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE 'value%'形式
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W likeLeft(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.LIKE, "%" + value);
     }
 
     /**
-     * "LIKE"模糊匹配，右模式
+     * 添加模糊匹配条件，使用LIKE 'value%'形式
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W likeLeft(Func1<T, ?> columnFunc, Object value) {
+        return this.likeLeft(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE 'value%'形式
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W likeLeft(Func1<T, ?> columnFunc) {
+        final Wrapper.Entry entry = resolve(columnFunc);
+        return this.likeLeft(entry.getName(), entry.getValue());
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE '%value'形式
+     *
+     * @param column 字段名
+     * @param value  值
+     * @return 当前实例
      */
     public W likeRight(String column, Object value) {
         return this.appendSegment(column, SqlKeyword.LIKE, value + "%");
     }
 
     /**
-     * "IN"包含条件
+     * 添加模糊匹配条件，使用LIKE '%value'形式
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值
+     * @return 当前实例
+     */
+    public W likeRight(Func1<T, ?> columnFunc, Object value) {
+        return this.likeRight(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加模糊匹配条件，使用LIKE '%value'形式
+     *
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W likeRight(Func1<T, ?> columnFunc) {
+        final Wrapper.Entry entry = resolve(columnFunc);
+        return this.likeRight(entry.getName(), entry.getValue());
+    }
+
+    /**
+     * 添加IN条件，判断字段值是否在指定集合内
+     *
+     * @param column 字段名
+     * @param value  值集合
+     * @return 当前实例
      */
     public W in(String column, Object value) {
         return this.appendSegmentLeft(column, SqlKeyword.IN, value);
     }
 
     /**
-     * "NOT IN"不包含条件
+     * 添加IN条件，判断字段值是否在指定集合内
      *
-     * @param column
-     * @param value
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值集合
+     * @return 当前实例
+     */
+    public W in(Func1<T, ?> columnFunc, Object value) {
+        return this.in(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加NOT IN条件，判断字段值是否不在指定集合内
+     *
+     * @param column 字段名
+     * @param value  值集合
+     * @return 当前实例
      */
     public W not(String column, Object value) {
         return this.appendSegmentLeft(column, SqlKeyword.NOT_IN, value);
     }
 
     /**
-     * 全部"="匹配
+     * 添加NOT IN条件，判断字段值是否不在指定集合内
      *
-     * @param param
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param value      值集合
+     * @return 当前实例
+     */
+    public W not(Func1<T, ?> columnFunc, Object value) {
+        return this.not(this.mapper(columnFunc), value);
+    }
+
+    /**
+     * 添加全部等于条件
+     *
+     * @param param 条件参数的键值对
+     * @return 当前实例
      */
     public W allEq(Map<String, Object> param) {
         param.forEach(this::eq);
@@ -166,84 +407,148 @@ public class QueryConditionWrapper<T, W extends QueryConditionWrapper<T, W>> ext
     }
 
     /**
-     * "IS NULL"字段为空条件
+     * 添加全部等于条件
      *
-     * @param column
-     * @return
+     * @param param 条件参数的键值对，其中键为字段获取函数，值为字段的值
+     * @return 当前实例
+     */
+    public W allEqFunc(Map<Func1<T, ?>, Object> param) {
+        param.forEach(this::eq);
+        return wrapper;
+    }
+
+    /**
+     * 添加全部等于条件
+     *
+     * @param collection 条件参数集合，其中字段获取函数
+     * @return 当前实例
+     */
+    public W allEqFunc(Collection<Func1<T, ?>> collection) {
+        collection.forEach(this::eq);
+        return wrapper;
+    }
+
+    /**
+     * 添加字段为空条件
+     *
+     * @param column 字段名
+     * @return 当前实例
      */
     public W isNull(String column) {
         return this.appendSegment(column, SqlKeyword.IS_NULL);
     }
 
     /**
-     * "OR"或者条件
+     * 添加字段为空条件
      *
-     * @param supplier 自行构造“OR”条件语句
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W isNull(Func1<T, ?> columnFunc) {
+        return this.isNull(this.mapper(columnFunc));
+    }
+
+    /**
+     * 添加OR条件
+     *
+     * @param supplier 自行构造OR条件语句的函数
+     * @return 当前实例
      */
     public W or(Supplier<String> supplier) {
         return this.appendSegment(SqlKeyword.OR, supplier);
     }
 
     /**
-     * "EXISTS"条件
+     * 添加EXISTS条件
      *
-     * @param supplier 自行构造"EXISTS"条件语句
-     * @return
+     * @param supplier 自行构造EXISTS条件语句的函数
+     * @return 当前实例
      */
     public W exists(Supplier<String> supplier) {
         return this.appendSegment(SqlKeyword.EXISTS, supplier);
     }
 
     /**
-     * "NOT EXISTS"条件
+     * 添加NOT EXISTS条件
      *
-     * @param supplier 自行构造"NOT EXISTS"条件语句
-     * @return
+     * @param supplier 自行构造NOT EXISTS条件语句的函数
+     * @return 当前实例
      */
     public W notExists(Supplier<String> supplier) {
         return this.appendSegment(SqlKeyword.NOT_EXISTS, supplier);
     }
 
     /**
-     * "IN"包含条件
+     * 添加IN条件，判断字段值是否在指定集合内
      *
-     * @param column
-     * @param supplier 自行构造"IN"条件语句
-     * @return
+     * @param column   字段名
+     * @param supplier 自行构造IN条件语句的函数
+     * @return 当前实例
      */
     public W in(String column, Supplier<String> supplier) {
         return this.appendSegment(column, SqlKeyword.IN, supplier);
     }
 
     /**
-     * "NOT IN"不包含条件
+     * 添加IN条件，判断字段值是否在指定集合内
      *
-     * @param column
-     * @param supplier 自行构造"NOT IN"条件语句
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param supplier   自行构造IN条件语句的函数
+     * @return 当前实例
+     */
+    public W in(Func1<T, ?> columnFunc, Supplier<String> supplier) {
+        return this.in(this.mapper(columnFunc), supplier);
+    }
+
+    /**
+     * 添加NOT IN条件，判断字段值是否不在指定集合内
+     *
+     * @param column   字段名
+     * @param supplier 自行构造NOT IN条件语句的函数
+     * @return 当前实例
      */
     public W not(String column, Supplier<String> supplier) {
         return this.appendSegment(column, SqlKeyword.NOT_IN, supplier);
     }
 
     /**
-     * "IS NOT NULL"字段不为空条件
+     * 添加NOT IN条件，判断字段值是否不在指定集合内
      *
-     * @param column
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param supplier   自行构造NOT IN条件语句的函数
+     * @return 当前实例
+     */
+    public W not(Func1<T, ?> columnFunc, Supplier<String> supplier) {
+        return this.not(this.mapper(columnFunc), supplier);
+    }
+
+    /**
+     * 添加字段不为空条件
+     *
+     * @param column 字段名
+     * @return 当前实例
      */
     public W isNotNull(String column) {
         return this.appendSegment(column, SqlKeyword.IS_NOT_NULL);
     }
 
     /**
-     * "BETWEEN"区间条件
+     * 添加字段不为空条件
      *
-     * @param column
-     * @param first
-     * @param next
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @return 当前实例
+     */
+    public W isNotNull(Func1<T, ?> columnFunc) {
+        return this.isNotNull(this.mapper(columnFunc));
+    }
+
+    /**
+     * 添加区间条件
+     *
+     * @param column 字段名
+     * @param first  起始值
+     * @param next   结束值
+     * @return 当前实例
      */
     public W between(String column, Object first, Object next) {
         Assert.notNull(first, () -> new QueryException("[" + SqlKeyword.BETWEEN + "]，参数[first]不能为空"));
@@ -252,17 +557,41 @@ public class QueryConditionWrapper<T, W extends QueryConditionWrapper<T, W>> ext
     }
 
     /**
-     * "NOT BETWEEN"区间之外条件
+     * 添加区间条件
      *
-     * @param column
-     * @param first
-     * @param next
-     * @return
+     * @param columnFunc 字段的获取函数
+     * @param first      起始值
+     * @param next       结束值
+     * @return 当前实例
+     */
+    public W between(Func1<T, ?> columnFunc, Object first, Object next) {
+        return this.between(this.mapper(columnFunc), first, next);
+    }
+
+    /**
+     * 添加非区间条件
+     *
+     * @param column 字段名
+     * @param first  起始值
+     * @param next   结束值
+     * @return 当前实例
      */
     public W notBetween(String column, Object first, Object next) {
         Assert.notNull(first, () -> new QueryException("[" + SqlKeyword.BETWEEN + "]，参数[first]不能为空"));
         Assert.notNull(next, () -> new QueryException("[" + SqlKeyword.BETWEEN + "]，参数[next]不能为空"));
         return this.appendSegment(column, SqlKeyword.NOT_BETWEEN, first, next);
+    }
+
+    /**
+     * 添加非区间条件
+     *
+     * @param columnFunc 字段的获取函数
+     * @param first      起始值
+     * @param next       结束值
+     * @return 当前实例
+     */
+    public W notBetween(Func1<T, ?> columnFunc, Object first, Object next) {
+        return this.notBetween(this.mapper(columnFunc), first, next);
     }
 
     private String segment(String column, SqlKeyword keyword) {
@@ -310,6 +639,17 @@ public class QueryConditionWrapper<T, W extends QueryConditionWrapper<T, W>> ext
     private W appendSegment(String column, SqlKeyword keyword, Object... value) {
         Assert.notBlank(column, () -> new QueryException("[" + keyword + "]，参数[column]不能为空"));
         if (Objects.isNull(value)) return wrapper;
+        return appendSegment(column, keyword, () -> null, value);
+    }
+
+    private W appendSegment(Func1<T, ?> columnFunc, SqlKeyword keyword, Object... value) {
+        Assert.notNull(columnFunc, () -> new QueryException("[" + keyword + "]，参数[columnFunc]不能为空"));
+        final String column = this.mapper(columnFunc);
+        if (Objects.isNull(value)) {
+            final Object obj = BeanUtils.getValueByField(getEntity(), column);
+            if (Objects.isNull(obj)) return wrapper;
+            return appendSegment(column, keyword, () -> null, obj);
+        }
         return appendSegment(column, keyword, () -> null, value);
     }
 

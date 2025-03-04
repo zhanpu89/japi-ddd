@@ -3,6 +3,7 @@
  */
 package top.v5it.japi.ddd.core.dao;
 
+import org.apache.ibatis.cursor.Cursor;
 import top.v5it.japi.ddd.core.dao.impl.Wrapper;
 import top.v5it.japi.ddd.core.entity.Entity;
 
@@ -10,6 +11,7 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
@@ -120,6 +122,16 @@ public interface BasicDao {
     <S extends Serializable, T extends Entity<S>> List<T> cursorAll(T template, Predicate<T> test);
 
     /**
+     * 流式查询
+     *
+     * @param template
+     * @param <S>
+     * @param <T>
+     * @return
+     */
+    <S extends Serializable, T extends Entity<S>> Cursor<Map<String, Object>> cursorAll(T template);
+
+    /**
      * 按条件加载所有
      *
      * @param wrapper
@@ -147,4 +159,33 @@ public interface BasicDao {
      * @return
      */
     <T> List<T> execute(Wrapper<T> wrapper);
+
+    /**
+     * 查询并返回单条记录
+     *
+     * @param wrapper
+     * @param <T>
+     * @return
+     */
+    <T> Optional<T> one(Wrapper<T> wrapper);
+
+    /**
+     * 流式查询
+     *
+     * @param wrapper
+     * @param <S>
+     * @param <T>
+     * @return
+     */
+    <S extends Serializable, T extends Entity<S>> Cursor<Map<String, Object>> cursorAll(Wrapper<T> wrapper);
+
+    /**
+     * 通过jdbc方式批量插入
+     *
+     * @param list
+     * @param <T>
+     * @param <S>
+     */
+    <T, S extends Collection<T>> void jdbcInsertForList(S list);
+
 }

@@ -6,9 +6,9 @@ package top.v5it.japi.ddd.core.xml;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -73,7 +73,7 @@ public class FileResource implements Resource, ResourcePath {
         if (filter != null && !filter.isSatisfied(file.getName())) {
             return null;
         }
-        return new FileInputStream(file);
+        return Files.newInputStream(file.toPath());
     }
 
     /**

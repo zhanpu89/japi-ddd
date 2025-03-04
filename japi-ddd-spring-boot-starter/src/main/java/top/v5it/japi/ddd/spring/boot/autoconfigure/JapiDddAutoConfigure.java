@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisOperations;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import top.v5it.japi.ddd.core.cache.BasicCache;
 import top.v5it.japi.ddd.core.cache.RedisCache;
 import top.v5it.japi.ddd.core.config.JapiDddAutoConfiguration;
@@ -59,8 +60,8 @@ public class JapiDddAutoConfigure {
      * @return {@link BasicDaoJdbcImpl}
      */
     @Bean
-    BasicDaoJdbcImpl basicDao(GenericDao dao) {
-        return new BasicDaoJdbcImpl(dao);
+    BasicDaoJdbcImpl basicDao(GenericDao dao, NamedParameterJdbcTemplate jdbcTemplate) {
+        return new BasicDaoJdbcImpl(dao, jdbcTemplate);
     }
 
     /**

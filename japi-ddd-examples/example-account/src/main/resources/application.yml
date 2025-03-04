@@ -1,7 +1,7 @@
 server:
   port: 9099
   error:
-#    include-binding-errors: always
+    #    include-binding-errors: always
     include-message: always
 
 mybatis:
@@ -26,15 +26,15 @@ spring:
   # datasource config
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://10.173.207.137:3306/integrated_account?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://10.173.207.137:3306/integrated_account?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai&allowMultiQueries=true&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&useCursorFetch=true
     username: root
     password: hgrica#1024
     type: com.zaxxer.hikari.HikariDataSource
     hikari:
       # 最小空闲连接
-      minimum-idle: 5
+      minimum-idle: 10
       # 链接池最大链接数，默认是10
-      maximum-pool-size: 10
+      maximum-pool-size: 20
       # 此属性控制从池返回的链接的默认自动提交行为,默认值：true
       auto-commit: true
       # 空闲链接存活最大时间，默认600000（10分钟）
@@ -72,3 +72,7 @@ spring:
     date-format: yyyy-MM-dd'T'HH:mm:ss
     default-property-inclusion: non_null
     time-zone: GMT+8
+
+  jdbc:
+    template:
+      fetch-size: 10000

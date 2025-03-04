@@ -3,6 +3,7 @@ package top.v5it.japi.ddd.example.account.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 import top.v5it.japi.ddd.core.entity.Entity;
 
 import javax.validation.constraints.NotBlank;
@@ -17,6 +18,7 @@ import java.time.ZoneId;
  */
 @Setter
 @Getter
+@Accessors(chain = true)
 public class Account extends Entity<Long> {
 
     private static final long serialVersionUID = -7140763218057189960L;

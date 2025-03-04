@@ -49,7 +49,7 @@ public class UrlResourceLoader
 
     private void printLog(Resource resource) {
         try {
-            log.debug(resource.getFile().getCanonicalPath());
+            if (log.isDebugEnabled()) log.debug(resource.getFile().getCanonicalPath());
         } catch (IOException ignored) {
 
         }

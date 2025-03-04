@@ -36,7 +36,7 @@ public class AccountDaoTest {
     @Test
     public void sqlTest() {
 //        final Wrapper<Account> sql = WrapperFactory.ofSQL(new Account()).sql("UPDATE `account` SET `user_id` = 'jack' WHERE `id` = 2");
-        final Wrapper<HashMap<String, Object>> sql = WrapperFactory.ofSQL(new HashMap<String, Object>()).sql("SELECT * FROM `account` WHERE `id` = 2");
+        final Wrapper<HashMap<String, Object>> sql = WrapperFactory.createSqlWrapper(new HashMap<String, Object>()).sql("SELECT * FROM `account` WHERE `id` = 2");
         final List<HashMap<String, Object>> mapList = basicDaoJdbc.execute(sql);
         System.out.println(mapList);
     }
@@ -64,10 +64,10 @@ public class AccountDaoTest {
 //                .exists(() -> "select 1").desc("user_id");
 //                .notBetween("create_time", LocalDateTime.parse("2022-09-07T23:53:01"), LocalDateTime.parse("2022-09-19T13:49:05"));
 
-        final Wrapper<Account> wrapper = WrapperFactory.ofQ(new Account())
+        final Wrapper<Account> wrapper = WrapperFactory.createQueryConditionWrapper(new Account())
 //                .in("id", null)
-                .notBetween("create_time", LocalDateTime.parse("2022-09-07T23:53:01"), LocalDateTime.parse("2022-09-19T13:49:05"))
-                .desc("id");
+                .notBetween(Account::getCreate_time, LocalDateTime.parse("2022-09-07T23:53:01"), LocalDateTime.parse("2022-09-19T13:49:05"))
+                .desc(Account::getId);
         final List<Account> accounts = basicDaoJdbc.loadAllByCondition(wrapper);
         System.out.println(accounts);
 //        "".contains()
@@ -75,20 +75,22 @@ public class AccountDaoTest {
 
     @Test
     public void statisticsTest() {
-        final Wrapper<Account> wrapper = WrapperFactory.ofS(new Account())
-                .max("money", "maxMoney")
-                .min("money", "minMoney").lt("id", 10);
+        final Wrapper<Account> wrapper = WrapperFactory.createStatisticsWrapper(new Account())
+                .max(Account::getMoney, "maxMoney")
+                .min(Account::getMoney, "minMoney")
+                .lt(Account::getId, 10)
+                .group(Account::getUser_id);
         final List<Map<String, Object>> combination = basicDaoJdbc.loadAllByCombination(wrapper);
         System.out.println(combination);
     }
 
     @Test
     public void combTest() {
-        final Wrapper<Account> wrapper = WrapperFactory.ofC(new Account())
-                .column("money")
-                .column("user_id")
-                .lt("id", 10)
-                .desc("id");
+        final Wrapper<Account> wrapper = WrapperFactory.createColumnWrapper(new Account())
+                .column(Account::getMoney)
+                .column(Account::getUser_id)
+                .lt(Account::getId, 10)
+                .desc(Account::getId);
         final List<Map<String, Object>> combination = basicDaoJdbc.loadAllByCombination(wrapper);
         System.out.println(combination);
     }

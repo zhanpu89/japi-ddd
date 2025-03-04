@@ -1,5 +1,6 @@
 package top.v5it.japi.ddd.core.repository;
 
+import org.apache.ibatis.cursor.Cursor;
 import top.v5it.japi.ddd.core.dao.BasicDao;
 import top.v5it.japi.ddd.core.dao.impl.Wrapper;
 import top.v5it.japi.ddd.core.entity.Entity;
@@ -8,6 +9,7 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
@@ -93,6 +95,11 @@ public abstract class DecoratorDao implements BasicDao {
     }
 
     @Override
+    public <S extends Serializable, T extends Entity<S>> Cursor<Map<String, Object>> cursorAll(T template) {
+        return getDao().cursorAll(template);
+    }
+
+    @Override
     public <S extends Serializable, T extends Entity<S>> List<T> loadAllByCondition(Wrapper<T> wrapper) {
         return getDao().loadAllByCondition(wrapper);
     }
@@ -105,5 +112,20 @@ public abstract class DecoratorDao implements BasicDao {
     @Override
     public <T> List<T> execute(Wrapper<T> wrapper) {
         return getDao().execute(wrapper);
+    }
+
+    @Override
+    public <T> Optional<T> one(Wrapper<T> wrapper) {
+        return getDao().one(wrapper);
+    }
+
+    @Override
+    public <S extends Serializable, T extends Entity<S>> Cursor<Map<String, Object>> cursorAll(Wrapper<T> wrapper) {
+        return getDao().cursorAll(wrapper);
+    }
+
+    @Override
+    public <T, S extends Collection<T>> void jdbcInsertForList(S list) {
+        getDao().jdbcInsertForList(list);
     }
 }
